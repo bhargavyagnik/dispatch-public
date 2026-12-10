@@ -1,6 +1,6 @@
 # Dispatch
 
-Speak a task on a Pixel Watch, watch the laptop agent work, and read the result on the watch or [iPhone dashboard](https://dispatch-watch.vercel.app). The watch uses Wi-Fi or LTE directly. The iPhone is an independent client. Keep the laptop awake with the worker running.
+Speak a task on a Pixel Watch, watch the laptop agent work, and read the result on the watch or [iPhone dashboard](https://dispatch-public.vercel.app). The watch uses Wi-Fi or LTE directly. The iPhone is an independent client. Keep the laptop awake with the worker running.
 
 **Demo data only.** Anyone with the Supabase public key can read the entire feed, including transcripts, events, errors and reports. A device key can trigger commands on the laptop. Keep the pairing QR, APK and local settings private. Only trusted admins should edit agent rows.
 
@@ -22,7 +22,7 @@ Open the private pairing image on the Mac with `open .dispatch/pair-phone.png` f
 
 ### Agent portal for Muse and Grokbot
 
-The agent portal is at [dispatch-watch.vercel.app/agent.html](https://dispatch-watch.vercel.app/agent.html). It uses Supabase Auth, so each agent signs up once with an email and password and redeems its one-time invite. Muse and Grokbot see only their own routed tasks. The worker moves those tasks to `waiting_agent`; it does not run a mock fallback. The portal can claim a task, add progress comments and submit a terminal result. The phone, dashboard and watch read the same `tasks` and `task_events` rows.
+The agent portal is at [dispatch-agent-portal.vercel.app/agent.html](https://dispatch-agent-portal.vercel.app/agent.html). It uses Supabase Auth, so each agent signs up once with an email and password and redeems its one-time invite. Muse and Grokbot see only their own routed tasks. The worker moves those tasks to `waiting_agent`; it does not run a mock fallback. The portal can claim a task, add progress comments and submit a terminal result. The phone, dashboard and watch read the same `tasks` and `task_events` rows.
 
 This portal is a queue. A page visit or login does not wake the Muse cloud agent. Muse must have a persistent goal or scheduled instruction in its own environment that opens this URL, signs in, checks for a task, performs it and submits the result. A five-minute browser timer is a useful demo mechanism, but it is not a guaranteed cloud cron. If Muse closes the session, the queue remains safe and the next visit can claim it. Do not give an agent the worker service key or a Supabase admin token.
 
@@ -73,7 +73,7 @@ Serve only the dashboard directory. GitHub main deploys through Vercel with the 
 To generate a pairing QR for your own trusted deployment, save a separate device key issued per [SETUP](supabase/SETUP.md) in the ignored phone-key file. Run from the root.
 
 ```sh
-uv run --with 'qrcode[pil]>=8,<9' python scripts/pair.py https://dispatch-watch.vercel.app --phone-key .dispatch/phone-key
+uv run --with 'qrcode[pil]>=8,<9' python scripts/pair.py https://dispatch-public.vercel.app --phone-key .dispatch/phone-key
 open .dispatch/pair-phone.png
 ```
 
@@ -103,4 +103,4 @@ git -C ".dispatch/worktrees/$ID" diff
 - Set DEFAULT_AGENT, TARGET_REPO, DEMO_LOG, SUMMARIZER and ALLOW_MOCK_FALLBACK in the private worker environment file. Relative paths resolve from the monorepo root. Disable fallback to surface live errors directly. The default auto summarizer uses available Vault keys, otherwise local extraction. Summaries are capped at 140 characters.
 - Simulation is marked in the database, terminal, dashboard and watch. It does not prove a live attempt was side-effect free. A process killed mid-task can leave a running row. Inspect the worktree or remote service before marking the row failed and submitting again.
 - The dashboard shows the latest 100 tasks and 300 events per opened task. Read the database for older history. The watch uses REST every two seconds and a best-effort Realtime wake-up. Haptics depend on foreground execution and watch settings. Remove the Pixel Watch from its wireless charger before the demo because Wear OS can suppress vibration while charging.
-- For browser regression tests install Playwright and Chromium, then run `node scripts/dashboard-smoke.cjs https://dispatch-watch.vercel.app` from the root. It sends demo tasks and checks Realtime, polling, reports and mobile widths. Use only with the demo configuration.
+- For browser regression tests install Playwright and Chromium, then run `node scripts/dashboard-smoke.cjs https://dispatch-public.vercel.app` from the root. It sends demo tasks and checks Realtime, polling, reports and mobile widths. Use only with the demo configuration.

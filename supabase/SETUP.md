@@ -9,7 +9,7 @@
 
 ## Agent portal enrollment
 
-Open `https://dispatch-watch.vercel.app/agent.html`. Create one Supabase Auth account per agent and redeem a one-time invite. Create invites from the SQL Editor without storing the raw code in the database:
+Open `https://dispatch-agent-portal.vercel.app/agent.html`. Create one Supabase Auth account per agent and redeem a one-time invite. Create invites from the SQL Editor without storing the raw code in the database:
 
 ```sql
 with c as (select encode(extensions.gen_random_bytes(18),'hex') as code), i as (

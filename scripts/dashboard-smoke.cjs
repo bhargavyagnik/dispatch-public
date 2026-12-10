@@ -2,7 +2,7 @@
 const fs = require("node:fs");
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
-const base = process.argv[2] || "https://dispatch-watch.vercel.app";
+const base = process.argv[2] || "https://dispatch-public.vercel.app";
 const cfg = JSON.parse(fs.readFileSync(".dispatch/client.json"));
 if (fs.existsSync(".dispatch/phone-key")) cfg.device = fs.readFileSync(".dispatch/phone-key","utf8").trim();
 (async () => {
